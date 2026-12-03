@@ -1,5 +1,10 @@
 # Sahran · سهران
 
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)
+![UI](https://img.shields.io/badge/UI-English%20%7C%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-34d399)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 A tiny one-button app that keeps your PC awake so downloads, renders and long
 tasks are never interrupted by sleep or the screen turning off.
 
@@ -42,6 +47,38 @@ English | العربية
   sleep: *Control Panel → Power Options → Choose what closing the lid does →
   Do nothing*.
 - Fully offline. No install, no tracking.
+
+## Tech stack
+
+Built with **C# / .NET 8** and **Windows Forms**, with no third-party UI
+libraries:
+
+| Part | Technology |
+| --- | --- |
+| Language | C# 12 |
+| Runtime / SDK | .NET 8 (`net8.0-windows`) |
+| UI | Windows Forms + custom GDI+ drawing |
+| Sleep control | Win32 `SetThreadExecutionState` (`ES_CONTINUOUS`, `ES_SYSTEM_REQUIRED`, `ES_DISPLAY_REQUIRED`) |
+| Window styling | DWM rounded corners, `CS_DROPSHADOW`, borderless form |
+| Fonts | Embedded TrueType **Tajawal** for Arabic (SIL OFL) |
+| Distribution | Single-file, self-contained `win-x64` publish (no .NET required) |
+| CI / build | PowerShell `build.ps1` + `dotnet publish` |
+
+## Search keywords
+
+Sahran is a lightweight alternative to **Caffeine**, **Insomnia**, **Awake**,
+**Wakely** and **Amphetamine**-style keep-awake tools for Windows. It is also a
+good fit if you are looking for:
+
+`keep awake` · `keep-awake` · `prevent sleep` · `stop screen from turning off` ·
+`stay awake` · `no sleep` · `screen saver blocker` · `presentation mode` ·
+`download overnight` · `render for hours` · `caffeine alternative` ·
+`insomnia alternative` · `power management` · `system tray app` ·
+`Windows 10` · `Windows 11` · `C#` · `.NET 8` · `WinForms` · `single-file exe` ·
+`عربي` · `برنامج منع النوم` · `إبقاء الكمبيوتر صاحي` · `منع الشاشة من الإطفاء` ·
+`سهران` · `تحميل طول الليل`
+
+> Formerly named **NeverSleep**.
 
 ## Files
 
