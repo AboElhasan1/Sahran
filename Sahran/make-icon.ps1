@@ -58,7 +58,7 @@ $bw.Write([UInt32]22)     # offset
 $bw.Write($bytes)
 $bw.Flush()
 
-[System.IO.File]::WriteAllBytes("D:\document\Default Project\NeverSleep\app.ico", $out.ToArray())
+[System.IO.File]::WriteAllBytes((Join-Path $PSScriptRoot "app.ico"), $out.ToArray())
 $bw.Dispose()
 $out.Dispose()
 $png.Dispose()

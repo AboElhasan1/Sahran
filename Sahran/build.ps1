@@ -9,6 +9,6 @@ dotnet publish -c Release -r win-x64 --self-contained true `
     -p:DebugSymbols=false `
     -o dist
 
-Copy-Item "dist\NeverSleep.exe" "..\NeverSleep.exe" -Force
+Copy-Item "dist\Sahran.exe" "..\Sahran.exe" -Force
 Write-Host ""
-Write-Host "Done: $((Resolve-Path '..\NeverSleep.exe').Path)" -ForegroundColor Green
+Write-Host "Done: $((Resolve-Path '..\Sahran.exe').Path)" -ForegroundColor Green

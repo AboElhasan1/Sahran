@@ -6,16 +6,20 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <RootNamespace>NeverSleep</RootNamespace>
-    <AssemblyName>NeverSleep</AssemblyName>
+    <RootNamespace>Sahran</RootNamespace>
+    <AssemblyName>Sahran</AssemblyName>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
-    <Product>Never Sleep</Product>
-    <AssemblyTitle>Never Sleep</AssemblyTitle>
-    <Description>Keeps your PC awake with one click.</Description>
+    <Version>2.0.0</Version>
+    <Product>Sahran</Product>
+    <AssemblyTitle>Sahran</AssemblyTitle>
+    <Company>AboElhasan1</Company>
+    <Description>One-click keep-awake app for Windows.</Description>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <InvariantGlobalization>true</InvariantGlobalization>
     <DebugType>none</DebugType>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Fonts\*.ttf" />
+  </ItemGroup>
 
 </Project>

@@ -1,55 +1,76 @@
-# Never Sleep
+# Sahran · سهران
 
-A tiny one-button app that keeps your PC awake so downloads and long tasks won't be interrupted by sleep or screen-off.
+A tiny one-button app that keeps your PC awake so downloads, renders and long
+tasks are never interrupted by sleep or the screen turning off.
 
-**Developer:** [AboElhasan1](https://github.com/AboElhasan1) — GitHub: AboElhasan1
+English | العربية
 
-## Usage
+![Sahran in English](docs/screenshot-en.png)
+![سهران بالعربية](docs/screenshot-ar.png)
 
-Double-click `NeverSleep.exe` (no install, no extra files).
+**Developer:** [AboElhasan1](https://github.com/AboElhasan1)
 
-- **Grey button:** Off — your PC behaves normally.
-- **Click the button:** Turns green with a soft glow, status changes to **"On — Your laptop won't sleep"**.
-- **Click again:** Back to normal.
+## What it does
 
-Drag the window from any empty area.
+- **Starts active.** The moment you open Sahran it is already keeping the PC
+  awake, so there is nothing to remember.
+- **One big button.** Click it to stop; click again to start. Green glow means
+  the PC will stay awake.
+- **Lives in the tray.** When you press ✕ you choose what happens:
+  - **Keep in tray** — the window hides and the app keeps working in the
+    background (the "quick access" area near the clock).
+  - **Quit** — closes completely and restores normal sleep behaviour.
+- **English and Arabic.** Use the `AR` / `EN` pill in the top-left corner. The
+  choice is saved and used next time. Arabic uses the bundled Tajawal font, so
+  it looks the same on every PC.
+- **Drag anywhere** on the window to move it.
 
 ## System tray
 
-- The ✕ button **doesn't quit the app** — it hides the window to the system tray (bottom-right, near the clock) so it keeps preventing sleep.
-- To bring it back: **click (or double-click) the tray icon**.
-- Right-click the tray icon for:
-  - **Show Window**
-  - **Turn On / Turn Off** (toggle sleep prevention without opening the window)
-  - **Exit** (quits completely and restores normal power behavior)
-
-> If the icon is hidden, click the small arrow in the tray area. You can pin it from Settings → Personalization → Taskbar → Other system tray icons.
+- Click (or double-click) the tray icon to bring the window back.
+- Right-click the icon for **Show Window**, **Turn On / Turn Off**, and
+  **Exit**.
+- If the icon is hidden, click the small arrow in the tray area. You can pin it
+  from *Settings → Personalization → Taskbar → Other system tray icons*.
 
 ## Notes
 
-- The app **doesn't permanently change any Windows setting** — it just asks Windows to stay awake while it's running (same idea as Caffeine / Insomnia).
-- Closing the **laptop lid** may still sleep because that's a separate system setting. To prevent it:
-  `Control Panel → Power Options → Choose what closing the lid does → Do nothing` (battery & plugged in).
-- Quitting the app restores normal power behavior automatically.
-- Fully offline, no tracking.
+- Sahran never changes a Windows power setting permanently. While active it
+  uses `SetThreadExecutionState` to ask Windows to stay awake, and it releases
+  that request when you turn it off or quit.
+- Closing the **laptop lid** is a separate Windows setting. To stop lid-close
+  sleep: *Control Panel → Power Options → Choose what closing the lid does →
+  Do nothing*.
+- Fully offline. No install, no tracking.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `NeverSleep.exe` (in parent folder) | Ready-to-run build |
-| `NeverSleep/Program.cs` | Entry point + hidden screenshot mode for testing |
-| `NeverSleep/MainForm.cs` | Window, button, sleep prevention (`SetThreadExecutionState`) + tray icon |
-| `NeverSleep/Controls.cs` | Round button and close button drawing |
-| `NeverSleep/make-icon.ps1` | Generates the app icon |
-| `NeverSleep/build.ps1` | Rebuilds and produces a single-file exe |
+| `Sahran.exe` (parent folder) | Ready-to-run build (no .NET needed) |
+| `Sahran/Program.cs` | Entry point + hidden screenshot mode for testing |
+| `Sahran/MainForm.cs` | Window, sleep prevention, tray icon, language switching |
+| `Sahran/Controls.cs` | Power button, close button, language pill, dialog buttons |
+| `Sahran/ClosePrompt.cs` | The "keep in tray or quit" dialog |
+| `Sahran/AppFonts.cs` | Loads the bundled Tajawal Arabic font |
+| `Sahran/AppSettings.cs` | Remembers the chosen language (`%APPDATA%\Sahran`) |
+| `Sahran/Theme.cs` | Colors |
+| `Sahran/Fonts/` | Tajawal Regular + Bold (SIL Open Font License) |
+| `Sahran/make-icon.ps1` | Generates the app icon |
+| `Sahran/build.ps1` | Rebuilds and produces the single-file exe |
 
 ## Rebuild (optional)
 
-Needs .NET 8 SDK, then from inside the `NeverSleep` folder:
+Needs the .NET 8 SDK. From inside the `Sahran` folder:
 
 ```powershell
 .\build.ps1
 ```
 
-Output: `dist\NeverSleep.exe` (single standalone file, no .NET needed on the target machine).
+Output: a single standalone `Sahran.exe` in the parent folder (and in
+`Sahran/dist/`), with no .NET runtime required on the target machine.
+
+## License
+
+Code: MIT. Bundled Tajawal font: SIL Open Font License — see
+`Sahran/Fonts/OFL.txt`.
